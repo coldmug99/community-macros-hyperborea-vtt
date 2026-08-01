@@ -1,5 +1,4 @@
 /* ParseStatBlock for Hyperborea 3E Foundry VTT
-Copyright (C) 2026  coldmug@pm.me
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
