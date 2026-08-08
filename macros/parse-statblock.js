@@ -86,6 +86,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
     1)", becomes an "Undead Type 1" ability and the actor is named
     just "Skeleton". Phenotype is set to Undead at the same time.
 
+  v1.5.3 changes
+   - handle fractional HDs: 1/2 and 1/4
+
   WISHLIST
   - link to treasure roll-tables if treasure list can be parsed
 */
@@ -764,8 +767,17 @@ function parseStatblock(statblock) {
       stats["HD"] = hdParts[0].concat("d8+").concat(hdParts[1]);
       stats["FA"] = hdParts[0];
     } else {
-      stats["FA"] = hd;
-      stats["HD"] = hd.concat("d8");
+      // handle fractional HD
+      if (hd.match(/½/)) {
+        stats["FA"] = 0;
+        stats["HD"] = "1d4";
+      } else if (hd.match(/¼/)) {
+        stats["FA"] = 0;
+        stats["HD"] = "1d2";
+      } else {
+        stats["FA"] = hd;
+        stats["HD"] = hd.concat("d8");
+      }
     }
 
     // attacks
